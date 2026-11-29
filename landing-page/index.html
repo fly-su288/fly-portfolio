@@ -1,1 +1,147 @@
-<!-- placeholder, will be replaced by upload -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短剧工场 · 70集连载工作台 — 角色不崩脸，分镜一次成</title>
+<meta name="description" content="给AI短剧创作者的70集连载工作台：70集大纲、分镜表、角色设定卡、ROI测算器，一次做对，不返工。">
+<style>
+:root{--bg:#0f0f14;--card:#1a1a22;--line:#2a2a36;--text:#f5f3ee;--muted:#a9a7b3;--accent:#e8b64c;--accent2:#7c6cff;--ok:#3ecf8e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(15,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:800;font-size:18px}.logo span{color:var(--accent)}
+nav ul{display:flex;gap:24px;list-style:none;color:var(--muted);font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#171207;font-weight:700;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero{padding:84px 0 64px;text-align:center}
+.hero .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:13px;margin-bottom:20px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.25;font-weight:900}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);max-width:640px;margin:18px auto 28px;font-size:17px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .note{margin-top:14px;color:var(--muted);font-size:13px}
+section{padding:64px 0}
+h2{font-size:28px;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);margin-bottom:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font-size:18px;margin:12px 0 8px}
+.card p{color:var(--muted);font-size:14px}
+.icon{font-size:28px}
+.demo{background:#121218;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.demo .bar{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:#333}
+.demo .body{padding:22px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.badge{display:inline-block;background:#2a2416;color:var(--accent);border-radius:6px;padding:2px 8px;font-size:12px}
+.roi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.roi b{font-size:22px;color:var(--accent)}
+.roi span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.price.hot{border-color:var(--accent)}
+.price .amount{font-size:36px;font-weight:900;margin:10px 0}
+.price ul{list-style:none;color:var(--muted);font-size:14px;margin:16px 0 22px;text-align:left}
+.price li{padding:5px 0}.price li::before{content:"✓ ";color:var(--ok)}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;max-width:560px;margin:0 auto}
+label{display:block;font-size:14px;margin:14px 0 6px}
+input,textarea,select{width:100%;background:#0f0f14;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:15px}
+#okmsg{display:none;background:#123324;border:1px solid var(--ok);color:#b8f5d6;border-radius:12px;padding:16px;margin-top:16px;text-align:center}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.grid3,.pricing,.roi{grid-template-columns:1fr}nav ul{display:none}.hero{padding:56px 0 40px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="logo">短剧<span>工场</span></div>
+<ul><li><a href="#features">功能</a></li><li><a href="#demo">示例</a></li><li><a href="#pricing">价格</a></li><li><a href="#contact">联系</a></li></ul>
+<a class="btn" href="#pricing">¥9.9 预售</a>
+</nav></div></header>
+
+<main>
+<section class="hero wrap">
+<div class="tag">给 AI 短剧 / 漫剧创作者 · 70 集连载工作台</div>
+<h1>角色不崩脸，<em>分镜一次成</em><br>70 集连载，不返工</h1>
+<p>输入题材和主角，输出 70 集大纲、分镜表、角色设定卡和 ROI 测算器。能直接投稿红果、能直接贴进即梦 / 可灵，先算清账再投流。</p>
+<div class="cta"><a class="btn" href="#pricing">¥9.9 预售完整版</a><a class="btn ghost" href="#demo">先看示例分镜</a></div>
+<p class="note">不含即梦 / 可灵积分 · 不承诺播放量与收入 · 模板以平台当期规则为准</p>
+</section>
+
+<section id="features" class="wrap">
+<h2>三个卖点，都是创作者每天在骂的点</h2>
+<p class="sub">不做通用生成器，做成套工作台</p>
+<div class="grid3">
+<div class="card"><div class="icon">🎭</div><h3>角色设定卡，锁死身份</h3><p>建一次角色，锁死外貌、服装、锚点饰品和声音。全剧所有提示词引用同一张卡，换镜头不换脸，换场景不变人。</p></div>
+<div class="card"><div class="icon">🎬</div><h3>分镜表，一键导出</h3><p>每集拆 3–5 个镜头，景别、运镜、动作链、台词一次写全。中性分镜再翻成即梦版、可灵版，导出 JSON / CSV / PDF，直接用。</p></div>
+<div class="card"><div class="icon">🧮</div><h3>ROI 测算器，先算再投</h3><p>完播率 × 付费率 × LTV / CPM，低于 0.8 立刻停，≥1.2 再放量。先用 ¥500/天 × 3 天小测，别一次梭哈。</p></div>
+</div>
+</section>
+
+<section id="demo" class="wrap">
+<h2>示例：第 1 集分镜表</h2>
+<p class="sub">题材：都市甜宠 · 主角：林晚 / 顾沉 · 每镜只服务一个节拍</p>
+<div class="demo"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<div class="body">
+<table>
+<tr><th>镜头</th><th>时长</th><th>核心节拍</th><th>画面 / 动作</th><th>台词</th></tr>
+<tr><td>1 <span class="badge">钩子 0–3s</span></td><td>3s</td><td>冲突：当众退婚</td><td>特写林晚摔下戒指，转身就走</td><td>“这婚，我不结了。”</td></tr>
+<tr><td>2</td><td>7s</td><td>悬念：顾沉出现</td><td>中景，顾沉挡在门口，递出一份合同</td><td>“跟我结婚，我帮你拿回公司。”</td></tr>
+<tr><td>3</td><td>10s</td><td>爽点：反转签约</td><td>近景，林晚签字，镜头推向合同上的名字</td><td>“成交。先说好，互不干涉。”</td></tr>
+<tr><td>4 <span class="badge">卡点</span></td><td>5s</td><td>卡点：门外的人</td><td>门外脚步声，林晚回头，画面定格</td><td>——</td></tr>
+</table>
+<div class="roi">
+<div><b>1.20</b><span>ROI（可投）</span></div>
+<div><b>38%</b><span>完播率</span></div>
+<div><b>7.5%</b><span>付费率</span></div>
+<div><b>¥120</b><span>LTV</span></div>
+</div>
+</div></div>
+</section>
+
+<section id="pricing" class="wrap">
+<h2>价格</h2>
+<p class="sub">先 ¥9.9 预售验证，完整版 ¥49 一次性，不含生成积分</p>
+<div class="pricing">
+<div class="price"><h3>预售</h3><div class="amount">¥9.9</div><ul><li>70 集大纲模板</li><li>第 1 集分镜表示例</li><li>ROI 测算器</li><li>交付后补差价升级</li></ul><a class="btn ghost" href="#contact">我要预售</a></div>
+<div class="price hot"><h3>完整版 ⭐</h3><div class="amount">¥49</div><ul><li>70 集大纲生成器</li><li>分镜表导出即梦 / 可灵</li><li>角色设定卡（DNA Lock）</li><li>ROI 测算器 + 验收清单</li><li>导出 PDF / JSON / CSV</li></ul><a class="btn" href="#contact">立即购买</a></div>
+<div class="price"><h3>进阶版</h3><div class="amount">¥29<small>/月</small></div><ul><li>完整版全部功能</li><li>多题材模板库</li><li>每月更新分镜模板</li><li>优先回复支持</li></ul><a class="btn ghost" href="#contact">了解进阶版</a></div>
+</div>
+</section>
+
+<section id="contact" class="wrap">
+<h2>联系我 / 留下需求</h2>
+<p class="sub">想用在哪个题材上？古风复仇、都市甜宠还是悬疑？留言后 24 小时内回复报价与交付时间。</p>
+<form id="contactForm">
+<label>你的称呼<input required name="name" placeholder="例如：阿飞"></label>
+<label>联系方式（微信 / 邮箱）<input required name="contact" placeholder="例如：微信 fly123"></label>
+<label>想做的题材<select name="genre"><option>都市甜宠</option><option>古风复仇</option><option>悬疑</option><option>其他（在备注里写）</option></select></label>
+<label>备注<textarea name="note" rows="3" placeholder="例如：已有 10 集剧本，想先做分镜表"></textarea></label>
+<button class="btn" type="submit" style="width:100%;margin-top:18px">提交，我要预售 / 购买</button>
+<div id="okmsg">✅ 已收到！24 小时内联系你。预售 ¥9.9，完整版 ¥49，达不到预期可全额退款。</div>
+</form>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>短剧工场 · 70集连载工作台 — 角色不崩脸，分镜一次成</p>
+<p>© 2026 短剧工场 · 模板以平台当期规则为准 · 不承诺播放量与收入</p>
+</div></footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('okmsg').style.display='block';
+  this.querySelector('button').textContent='已提交 ✓';
+  this.querySelector('button').disabled=true;
+  document.getElementById('okmsg').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
